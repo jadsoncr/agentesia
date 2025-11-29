@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentes de IA Personalizados - Jadson Campos</title>
+    <meta name="description" content="Agentes inteligentes sob medida para seu negócio. Economia operacional, escalabilidade inteligente e atendimento de excelência 24h.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #D4AF37;
+            --dark: #1A1A1A;
+            --dark-soft: #2A2A2A;
+            --cream: #F5F5F0;
+            --text-light: #A0A0A0;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(245, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            letter-spacing: 0.05em;
+        }
+
+        .nav-cta {
+            background: var(--dark);
+            color: var(--cream);
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--dark);
+        }
+
+        .nav-cta:hover {
+            background: var(--cream);
+            color: var(--dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 6rem;
+            background: linear-gradient(to bottom, var(--cream), #FAFAF5);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-description {
+            font-size: 1.125rem;
+            color: var(--dark);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            background: var(--dark);
+            color: var(--cream);
+            padding: 1.25rem 3rem;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--dark);
+        }
+
+        .cta-primary:hover {
+            background: transparent;
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+
+        /* Difference Section */
+        .difference {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 6rem;
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .section-description {
+            font-size: 1.125rem;
+            color: var(--text-light);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .comparison-card {
+            padding: 4rem;
+            position: relative;
+        }
+
+        .comparison-card.bot {
+            background: var(--cream);
+            opacity: 0.7;
+        }
+
+        .comparison-card.agent {
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .comparison-card.agent::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .comparison-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .comparison-card.bot .comparison-label {
+            color: var(--text-light);
+        }
+
+        .comparison-card.agent .comparison-label {
+            color: var(--gold);
+        }
+
+        .comparison-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .comparison-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .comparison-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .comparison-list li::before {
+            content: '—';
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .comparison-card.bot .comparison-list li::before {
+            color: var(--text-light);
+        }
+
+        .comparison-card.agent .comparison-list li::before {
+            color: var(--gold);
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 8rem 3rem;
+            background: var(--cream);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .benefit-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--white);
+            transition: transform 0.4s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .benefit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .benefit-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .benefit-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .benefit-stat {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+
+        /* Solutions Section */
+        .solutions {
+            padding: 8rem 3rem;
+            background: var(--dark);
+            color: var(--cream);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .solution-card {
+            background: rgba(42, 42, 42, 0.5);
+            padding: 4rem;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .solution-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .solution-icon {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .solution-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .solution-title {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .solution-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .solution-features {
+            list-style: none;
+        }
+
+        .solution-features li {
+            padding: 0.75rem 0;
+            color: var(--cream);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        /* Custom Section */
+        .custom {
+            padding: 8rem 3rem;
+            background: var(--cream);
+        }
+
+        .custom-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .custom-highlight {
+            background: var(--white);
+            padding: 5rem 4rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .custom-highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+
+        .custom-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .custom-feature {
+            text-align: center;
+        }
+
+        .custom-feature-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .custom-feature-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .custom-feature-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 3rem;
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px solid var(--gold);
+            z-index: -1;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, var(--dark-soft), var(--dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 4rem;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .about-text h3 {
+            font-size: 1.25rem;
+            color: var(--gold);
+            margin-bottom: 2rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-text p strong {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .linkedin-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 0.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .linkedin-link:hover {
+            color: var(--gold);
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 10rem 3rem;
+            background: var(--dark);
+            text-align: center;
+            position: relative;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .final-cta p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 1.5rem 2.8rem;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--gold);
+        }
+
+        .cta-secondary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: scale(1.02);
+        }
+
+        .cta-secondary.outline {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .cta-secondary.outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 3rem 3rem;
+            background: var(--dark);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--cream);
+            margin-bottom: 2rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .comparison-grid,
+            .solutions-grid,
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .benefits-grid,
+            .custom-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem;
+            }
+
+            .hero, .difference, .benefits, .solutions, .custom, .about, .final-cta {
+                padding: 4rem 1.5rem;
+            }
+
+            .comparison-card,
+            .solution-card,
+            .custom-highlight {
+                padding: 2.5rem 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">AGENTES IA</div>
+            <a href="#contato" class="nav-cta">AGENDAR CONVERSA</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow">INTELIGÊNCIA ARTIFICIAL SOB MEDIDA</div>
+                <h1>Agentes que escalam seu negócio sem escalar custos</h1>
+                <p class="hero-subtitle">Soluções personalizadas de IA que economizam tempo, reduzem despesas operacionais e transformam atendimento em crescimento sustentável.</p>
+                <p class="hero-description">Cada agente é desenvolvido cirurgicamente para sua estratégia de negócio, centrado nas necessidades reais dos seus clientes e nos objetivos de crescimento da sua empresa.</p>
+                <a href="#diferenca" class="cta-primary">ENTENDER A DIFERENÇA</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Difference Section -->
+    <section class="difference" id="diferenca">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Agente de IA não é Chatbot</h2>
+                <p class="section-description">Enquanto chatbots seguem scripts rígidos, Agentes de IA pensam, adaptam e evoluem com cada interação. A diferença entre responder e realmente atender.</p>
+            </div>
+
+            <div class="comparison-grid">
+                <div class="comparison-card bot">
+                    <div class="comparison-label">Tecnologia Anterior</div>
+                    <h3 class="comparison-title">Chatbot Tradicional</h3>
+                    <p>Solução genérica baseada em fluxos pré-programados e respostas limitadas.</p>
+                    
+                    <ul class="comparison-list">
+                        <li>Fluxos rígidos e engessados</li>
+                        <li>Compreensão literal das perguntas</li>
+                        <li>Respostas padronizadas para todos</li>
+                        <li>Não aprende com interações</li>
+                        <li>Quebra com perguntas inesperadas</li>
+                        <li>Frustra clientes com respostas robóticas</li>
+                        <li>Configuração única para todos os negócios</li>
+                    </ul>
+                </div>
+
+                <div class="comparison-card agent">
+                    <div class="comparison-label">Nova Geração</div>
+                    <h3 class="comparison-title">Agente de IA Personalizado</h3>
+                    <p>Solução inteligente que compreende contexto, personaliza respostas e evolui constantemente.</p>
+                    
+                    <ul class="comparison-list">
+                        <li>Conversação natural e fluida</li>
+                        <li>Compreende intenção e contexto</li>
+                        <li>Personaliza cada resposta ao cliente</li>
+                        <li>Melhora continuamente com dados</li>
+                        <li>Adapta-se a perguntas complexas</li>
+                        <li>Experiência humanizada e profissional</li>
+                        <li>Desenvolvido sob medida para seu negócio</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Economia operacional inteligente</h2>
+                <p class="section-description">Agentes de IA não substituem pessoas, otimizam processos. Sua equipe foca no estratégico enquanto a IA cuida do operacional.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <span class="benefit-icon">💰</span>
+                    <h3 class="benefit-title">Redução de Custos</h3>
+                    <p class="benefit-text">Economize entre R$ 7.500 e R$ 14.000 anuais em processos repetitivos de atendimento. Sem aumentar headcount conforme o negócio cresce.</p>
+                    <div class="benefit-stat">Até 70% de redução em custos operacionais</div>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <span class="benefit-icon">📈</span>
+                    <h3 class="benefit-title">Escalabilidade Real</h3>
+                    <p class="benefit-text">Atenda 1.000 clientes simultâneos com a mesma qualidade de 1 cliente. Cresça sem contratar, treinar ou gerenciar equipes maiores.</p>
+                    <div class="benefit-stat">Capacidade infinita sem custo marginal</div>
+                </div>
+
+                <div class="benefit-card fade-in">
+                    <span class="benefit-icon">⚡</span>
+                    <h3 class="benefit-title">Eficiência Cirúrgica</h3>
+                    <p class="benefit-text">Tempo de resposta de 2 segundos. Zero leads perdidos por demora. Atendimento que converte enquanto você dorme.</p>
+                    <div class="benefit-stat">+42% em conversão de oportunidades</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" style="color: var(--cream);">Agentes sob medida para seu setor</h2>
+                <p class="section-description" style="color: var(--text-light);">Cada indústria tem desafios únicos. Cada agente é desenvolvido especificamente para resolver os problemas do seu negócio.</p>
+            </div>
+
+            <div class="solutions-grid">
+                <div class="solution-card fade-in">
+                    <span class="solution-icon">🏛</span>
+                    <div class="solution-label">Setor Imobiliário</div>
+                    <h3 class="solution-title">Agente Imobiliário</h3>
+                    <p class="solution-description">Qualificação cirúrgica de leads. Coleta preferências, orçamento, localização e urgência. Agenda visitas e prepara o cliente para o corretor fechar.</p>
+                    
+                    <ul class="solution-features">
+                        <li>Atendimento inicial completo 24h</li>
+                        <li>Qualificação automática de leads</li>
+                        <li>Agendamento inteligente de visitas</li>
+                        <li>Integração com CRM e corretores</li>
+                        <li>Follow-up automático personalizado</li>
+                        <li>Reduz até 70% do trabalho manual</li>
+                    </ul>
+                </div>
+
+                <div class="solution-card fade-in">
+                    <span class="solution-icon">🍷</span>
+                    <div class="solution-label">Gastronomia</div>
+                    <h3 class="solution-title">Agente Gastronômico</h3>
+                    <p class="solution-description">Atendimento de excelência mesmo com o salão lotado. Cardápio, reservas, delivery e dúvidas respondidas instantaneamente com qualidade premium.</p>
+                    
+                    <ul class="solution-features">
+                        <li>Apresentação completa do cardápio</li>
+                        <li>Sistema de reservas automático</li>
+                        <li>Gestão de delivery e retirada</li>
+                        <li>Responde FAQs instantaneamente</li>
+                        <li>Encaminhamento inteligente para equipe</li>
+                        <li>Reduz 60% das mensagens manuais</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p style="text-align: center; margin-top: 4rem; color: var(--text-light); font-size: 1.125rem;">
+                <strong style="color: var(--gold);">Seu setor não está aqui?</strong> Desenvolvemos agentes personalizados para qualquer modelo de negócio que precise escalar atendimento sem escalar custos.
+            </p>
+        </div>
+    </section>
+
+    <!-- Custom Section -->
+    <section class="custom">
+        <div class="container">
+            <div class="custom-content">
+                <div class="section-header">
+                    <h2 class="section-title">Personalização centrada no cliente</h2>
+                    <p class="section-description">Não vendemos soluções prontas de prateleira. Cada agente é desenvolvido do zero para sua realidade de negócio, incorporando sua linguagem, seus processos e seus objetivos.</p>
+                </div>
+
+                <div class="custom-highlight">
+                    <h3 style="font-size: 2rem; margin-bottom: 3rem; color: var(--dark);">Como funciona o desenvolvimento sob medida</h3>
+                    
+                    <div class="custom-features">
+                        <div class="custom-feature">
+                            <div class="custom-feature-number">01</div>
+                            <h4 class="custom-feature-title">Diagnóstico Profundo</h4>
+                            <p class="custom-feature-text">Analisamos seu fluxo de atendimento, principais gargalos e oportunidades de automação.</p>
+                        </div>
+
+                        <div class="custom-feature">
+                            <div class="custom-feature-number">02</div>
+                            <h4 class="custom-feature-title">Design Estratégico</h4>
+                            <p class="custom-feature-text">Criamos a personalidade, linguagem e fluxos conversacionais alinhados à sua marca.</p>
+                        </div>
+
+                        <div class="custom-feature">
+                            <div class="custom-feature-number">03</div>
+                            <h4 class="custom-feature-title">Implementação Cirúrgica</h4>
+                            <p class="custom-feature-text">Desenvolvemos, testamos e refinamos até atingir performance ideal para seu negócio.</p>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 3rem; color: var(--text-light); font-size: 1rem;">
+                        O resultado é um agente que não apenas responde perguntas, mas entende seu cliente, reflete sua marca e impulsiona seus resultados.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-placeholder">JC</div>
+                </div>
+                
+                <div class="about-text">
+                    <h2>Jadson Campos</h2>
+                    <h3>23+ anos em CX, dados e operações · Agora a serviço da sua automação em IA</h3>
+
+                    <p>
+                        <strong>R · Realidade:</strong> Atuo há mais de 23 anos na linha de frente de
+                        <strong>Experiência do Cliente, CRM, operações multicanais e dados</strong> em grandes empresas brasileiras –
+                        passando por organizações como Globo, Rede D’Or, MetrôRio, GRU Airport, Oi e Invepar. Vi de perto o impacto
+                        que um atendimento mal estruturado causa em receita, reputação e equipe.
+                    </p>
+
+                    <p>
+                        <strong>A · Ativo:</strong> Hoje concentro essa bagagem em uma entrega clara: criação de
+                        <strong>agentes de IA personalizados</strong> que unem jornada do cliente, estratégia de negócio e tecnologia.
+                        São agentes pensados como um <strong>ativo operacional</strong>, e não como um “bot bonitinho”.
+                    </p>
+
+                    <p>
+                        <strong>I · Impacto:</strong> Meu foco não é só automatizar respostas, mas
+                        <strong>reduzir custos operacionais, aumentar conversão e liberar sua equipe</strong> para fazer o que traz mais retorno:
+                        relacionamento, negociação e decisão. Cada fluxo, cada pergunta e cada resposta é desenhada para guiar o cliente
+                        à próxima etapa com o mínimo de atrito possível.
+                    </p>
+
+                    <p>
+                        <strong>X · Expansão:</strong> A partir do primeiro agente, abrimos espaço para
+                        <strong>novas camadas de inteligência</strong>: integração com CRM, análise de dados de conversas, refinamento contínuo
+                        e expansão para outros canais. Não é um projeto pontual – é o início de uma nova forma de operar atendimento dentro
+                        do seu negócio.
+                    </p>
+
+                    <p>
+                        Se você busca alguém que entende tanto de <strong>pessoas</strong> quanto de
+                        <strong>processos e tecnologia</strong>, essa é exatamente a interseção onde trabalho.
+                    </p>
+
+                    <a class="linkedin-link" href="mailto:jadsoncr@gmail.com">
+                        <span>Enviar e-mail para jadsoncr@gmail.com</span>
+                        <span>✉</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="final-cta" id="contato">
+        <div class="container">
+            <h2>Pronto para ver um agente atendendo pelos seus clientes?</h2>
+            <p>
+                Fale direto comigo. Me chame no WhatsApp ou envie um e-mail com algumas informações do seu negócio,
+                e eu te mostro, na prática, como um agente de IA pode reduzir custo e aumentar conversão no seu atendimento.
+            </p>
+            <div class="cta-row">
+                <a href="https://wa.me/5521988551085?text=Oi%2C%20Jadson.%20Quero%20entender%20como%20um%20agente%20de%20IA%20pode%20funcionar%20no%20meu%20neg%C3%B3cio."
+                   class="cta-secondary">
+                    FALAR NO WHATSAPP (21 98855-1085)
+                </a>
+                <a href="mailto:jadsoncr@gmail.com?subject=Interesse%20em%20Agentes%20de%20IA&body=Oi%20Jadson%2C%20quero%20saber%20mais%20sobre%20os%20agentes%20de%20IA%20para%20o%20meu%20neg%C3%B3cio."
+                   class="cta-secondary outline">
+                    ENVIAR E-MAIL PARA JADSONCR@GMAIL.COM
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">AGENTES IA · JADSON CAMPOS</div>
+            <p>Agentes de IA personalizados para negócios que precisam escalar atendimento com inteligência, sem escalar custos.</p>
+            <p style="margin-top: 0.75rem;">
+                WhatsApp: <strong>(21) 98855-1085</strong> · E-mail: <strong>jadsoncr@gmail.com</strong>
+            </p>
+            <p style="margin-top: 1rem;">© <span id="year"></span> Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ano dinâmico
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // animação simples dos cards com .fade-in
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.18 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
